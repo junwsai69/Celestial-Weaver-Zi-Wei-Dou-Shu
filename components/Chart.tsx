@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChartData } from '../types';
 import Palace, { HighlightStatus } from './Palace';
+import SiHuaFlightPanel from './SiHuaFlightPanel';
 import StarDetailModal from './StarDetailModal';
 import { ToggleLeft, ToggleRight } from 'lucide-react';
 import { getSiHua } from '../services/ziweiEngine';
@@ -250,6 +251,18 @@ const Chart: React.FC<Props> = ({ data, userName, onReset }) => {
             />
           );
         })}
+      </div>
+
+      <div className="w-full max-w-6xl mt-4">
+        <SiHuaFlightPanel
+          chart={data}
+          selectedPalaceIndex={selectedPalaceIndex}
+          showNatal={showNatal}
+          showDecade={showDecade}
+          showYear={showYear}
+          decadeIndex={selectedDecadeIndex}
+          year={selectedYear}
+        />
       </div>
 
       {showModal && selectedPalace && (
